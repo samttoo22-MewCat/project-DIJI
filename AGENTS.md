@@ -3,6 +3,7 @@
 ## 正式站部署紀錄
 
 - 發佈共用角色時，從共用目錄匯出至 `examples/shared-characters/catalog.json`，保留角色 ID、來源類型及 `full_prompt`。缺少提示詞時沿用角色詳情 API 的組裝方式。用 `CatalogSnapshot` 驗證結構，帳號私有角色與執行期狀態留在伺服器。
+- 發佈 Kali 的共用越獄提示詞時，來源為 `runtime/jailbreaks.json`，範例放在 `examples/jailbreaks/catalog.json`；只匯出共用目錄，不含 `runtime/users/` 個人資料。保留模型、來源、審核日期及提示詞，並依來源授權附上 NOTICE 與 LICENSE。範例由使用者明確複製進本機 runtime，不能自動覆寫既有目錄。
 - 2026-11-29 正式站從 AWS 遷移至 Kali。應用程式由 `diji-ui.service` 監聽 `127.0.0.1:8080`，既有 Cloudflare Tunnel 提供 HTTPS。兩項服務都設定為開機啟動。
 - 搬移時在停止來源寫入後同步 `runtime/`。檔案雜湊一致，68 個 SQLite 資料庫通過完整性檢查。舊主機停用服務並保留回復資料。
 - 維運驗證：執行 `systemctl --user is-active diji-ui diji-cloudflared` 與 `scripts/diji-healthcheck`，再核對公開首頁、`/api/auth/session` 和新主機的請求日誌。

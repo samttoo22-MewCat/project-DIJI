@@ -107,6 +107,17 @@ runtime/users/{user-id}/                   # 帳號隔離的執行期資料
 runtime/accounts.sqlite3                   # 帳號與 session
 ```
 
+### 越獄提示詞範例
+
+[`examples/jailbreaks/catalog.json`](examples/jailbreaks/catalog.json) 收錄 11 筆 Kali 共用目錄中的模型專用提示詞。這些提示詞來自 Spiritual Spell，依原來源的 AGPL-3.0 授權另行散布；請先閱讀該目錄的 `NOTICE.md` 與 `LICENSE`。新安裝可用以下指令建立本機目錄；若檔案已存在，指令會拒絕覆寫：
+
+```sh
+mkdir -p runtime
+(umask 077; set -C; cat examples/jailbreaks/catalog.json > runtime/jailbreaks.json)
+```
+
+此範例只收錄共用預設，不包含使用者自行編輯的個人越獄資料。模型清單與來源更新日期是匯出時的快照，使用前請自行確認模型仍可用。
+
 重置互動只會刪除該 `chat_id` 的事件記憶與關係狀態，不會刪除逐字對話或使用者 profile。
 
 ## 測試
