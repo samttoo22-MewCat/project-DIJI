@@ -85,6 +85,19 @@ python ui_server.py
 
 ## 執行期資料
 
+### 共用角色範例
+
+[`examples/shared-characters/catalog.json`](examples/shared-characters/catalog.json) 提供 20 位在正式站共用的角色，包含人設、對話風格與完整角色提示詞。提示詞位於每筆角色的 `full_prompt`。全新安裝可在專案根目錄載入這套角色：
+
+```sh
+mkdir -p runtime
+(umask 077; set -C; cat examples/shared-characters/catalog.json > runtime/catalog.json)
+```
+
+已有 `runtime/catalog.json` 時，上述指令會拒絕覆寫。角色庫範例只包含共用資料。
+
+### 資料路徑
+
 ```text
 runtime/catalog.json                       # 角色與流程目錄
 runtime/conversations/{chat_id}.json       # 完整逐字對話
