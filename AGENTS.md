@@ -1,5 +1,11 @@
 # project-DIJI
 
+## 正式站部署紀錄
+
+- 2026-11-29 正式站從 AWS 遷移至 Kali。應用程式由 `diji-ui.service` 監聽 `127.0.0.1:8080`，既有 Cloudflare Tunnel 提供 HTTPS。兩項服務都設定為開機啟動。
+- 搬移時在停止來源寫入後同步 `runtime/`。檔案雜湊一致，68 個 SQLite 資料庫通過完整性檢查。舊主機停用服務並保留回復資料。
+- 維運驗證：執行 `systemctl --user is-active diji-ui diji-cloudflared` 與 `scripts/diji-healthcheck`，再核對公開首頁、`/api/auth/session` 和新主機的請求日誌。
+
 ## 專案目的
 
 這是非商業、可自架的角色扮演實驗框架。核心是人設生成流程，以及可替換的越獄、提示詞、歷史、記憶與關係演進互動流程。
@@ -222,12 +228,12 @@ pytest -q
 ./scripts/diji-healthcheck
 ```
 
-## 2026-10-24 本機模式
+## 2026-10-24 本機模式（歷史）
 
-- 目前不提供公開網站。`diji-ui.service` 保持啟用且只監聽 `127.0.0.1:8080`；`diji-cloudflared.service` 必須停用並停止。未經使用者明確要求，不得重新啟用 Tunnel、公開路由或任何外網入口。
+- 當時站點為本機模式，`diji-ui.service` 只監聽 `127.0.0.1:8080`，公開 Tunnel 停用。
 - README 僅說明本機 UI 的安裝、啟動、SSH tunnel 與測試；Google OAuth、公開帳號、公開網域與公開部署資訊不應寫入 README。
 
-## 2026-10-27 AWS 公開入口（目前）
+## 2026-10-27 AWS 公開入口（歷史）
 
 - AWS 主機上的 `diji-ui.service` 維持只綁定 `127.0.0.1:8080`。公開 HTTPS 由使用者層 `diji-cloudflared.service` 提供，unit 來源為 `deploy/diji-cloudflared.service`；它使用 `~/.local/bin/cloudflared` 與 `~/.config/diji/cloudflared.token`。token 檔必須維持 `0600`、父目錄 `0700`，不得輸出、提交或複製到本機。
 - `diji.mewcat.me` 經 Cloudflare Tunnel 轉送到 loopback；每次修改公開部署後，先驗證 user service 為 `active`，再以 `https://diji.mewcat.me/api/auth/session` 回傳 DIJI JSON 作為公開讀回。Google OAuth 的 callback 必須維持相同公開 HTTPS 網域，並確認 `/api/auth/google/start` 導向 Google 而不是回 `503`。
